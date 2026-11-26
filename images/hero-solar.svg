@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" fill="none">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#065f46"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.82" cy="0.22" r="0.45">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="panelGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="glassShine" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="540" rx="24" fill="url(#skyGrad)"/>
+  <rect width="800" height="540" rx="24" fill="url(#sunGlow)"/>
+  <circle cx="655" cy="118" r="46" fill="#fbbf24"/>
+  <!-- Modern Eco Home Silhouette -->
+  <path d="M120 420 L120 275 L340 165 L560 275 L560 420 Z" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <path d="M95 288 L340 160 L585 288 L565 305 L340 186 L115 305 Z" fill="#0f172a"/>
+  <!-- Solar Array on Roof -->
+  <g transform="translate(215, 222) rotate(-14)">
+    <rect x="0" y="0" width="230" height="115" rx="6" fill="url(#panelGrad)" stroke="#38bdf8" stroke-width="2"/>
+    <rect x="0" y="0" width="230" height="115" rx="6" fill="url(#glassShine)"/>
+    <!-- Grid Lines -->
+    <line x1="57.5" y1="0" x2="57.5" y2="115" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5"/>
+    <line x1="115" y1="0" x2="115" y2="115" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5"/>
+    <line x1="172.5" y1="0" x2="172.5" y2="115" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5"/>
+    <line x1="0" y1="38" x2="230" y2="38" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5"/>
+    <line x1="0" y1="76" x2="230" y2="76" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5"/>
+  </g>
+  <!-- Energy Flow Pulse -->
+  <path d="M475 275 Q590 275 615 355" stroke="#10b981" stroke-width="3" stroke-dasharray="8 6" fill="none"/>
+  <!-- Home Battery Wall Unit -->
+  <rect x="595" y="345" width="46" height="75" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="2.5"/>
+  <rect x="612" y="362" width="12" height="36" rx="4" fill="#10b981"/>
+  <!-- Ground & Landscape -->
+  <path d="M0 420 Q400 398 800 420 L800 540 L0 540 Z" fill="#064e3b"/>
+  <!-- Floating Live Telemetry Card -->
+  <rect x="48" y="48" width="215" height="84" rx="14" fill="#0f172a" fill-opacity="0.82" stroke="#334155"/>
+  <circle cx="74" cy="76" r="6" fill="#10b981"/>
+  <text x="90" y="81" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12" font-weight="600">LIVE ARRAY OUTPUT</text>
+  <text x="68" y="112" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="24" font-weight="700">9.84 kW</text>
+  <text x="174" y="112" fill="#34d399" font-family="system-ui, sans-serif" font-size="13" font-weight="600">+98% Eff.</text>
+</svg>

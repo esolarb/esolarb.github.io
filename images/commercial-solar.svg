@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" fill="none">
+  <rect width="600" height="360" rx="16" fill="#0f172a"/>
+  <rect x="70" y="130" width="460" height="170" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <!-- Flat Roof Solar Array -->
+  <g transform="translate(95, 92)">
+    <polygon points="0,38 25,10 130,10 110,38" fill="#0ea5e9" stroke="#7dd3fc" stroke-width="1.5"/>
+    <polygon points="150,38 175,10 280,10 260,38" fill="#0ea5e9" stroke="#7dd3fc" stroke-width="1.5"/>
+    <polygon points="300,38 325,10 430,10 410,38" fill="#0ea5e9" stroke="#7dd3fc" stroke-width="1.5"/>
+  </g>
+  <rect x="110" y="165" width="90" height="45" rx="4" fill="#334155"/>
+  <rect x="255" y="165" width="90" height="45" rx="4" fill="#334155"/>
+  <rect x="400" y="165" width="90" height="45" rx="4" fill="#334155"/>
+  <rect x="110" y="230" width="90" height="45" rx="4" fill="#334155"/>
+  <rect x="255" y="230" width="90" height="70" rx="4" fill="#10b981" fill-opacity="0.25" stroke="#10b981"/>
+  <rect x="400" y="230" width="90" height="45" rx="4" fill="#334155"/>
+</svg>
