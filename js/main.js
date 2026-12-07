@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Mobile Menu Toggle
+  // Mobile Navigation Toggle
   const navToggle = document.getElementById("navToggle");
   const navLinks = document.getElementById("navLinks");
 
@@ -9,43 +9,77 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Interactive Solar Savings Calculator
-  const billInput = document.getElementById("monthlyBill");
-  const billDisplay = document.getElementById("billValue");
-  const sunSelect = document.getElementById("sunExposure");
+  // PM Surya Ghar Subsidy & Savings Calculator (INR ₹)
+  const capacityInput = document.getElementById("systemCapacity");
+  const capacityDisplay = document.getElementById("capacityValue");
+  const systemTypeSelect = document.getElementById("systemType");
 
-  const systemSizeEl = document.getElementById("systemSize");
+  const subsidyAmountEl = document.getElementById("subsidyAmount");
+  const monthlyGenerationEl = document.getElementById("monthlyGeneration");
   const annualSavingsEl = document.getElementById("annualSavings");
   const twentyFiveYearEl = document.getElementById("twentyFiveYearSavings");
-  const co2OffsetEl = document.getElementById("co2Offset");
 
   function updateCalculator() {
-    if (!billInput || !sunSelect) return;
+    if (!capacityInput || !systemTypeSelect) return;
 
-    const monthlyBill = Number(billInput.value);
-    const sunFactor = Number(sunSelect.value);
+    const kw = Number(capacityInput.value);
+    const isOnGrid = systemTypeSelect.value === "ongrid";
 
-    billDisplay.textContent = `$${monthlyBill}/mo`;
+    capacityDisplay.textContent = `${kw} kW`;
 
-    // Estimated system size (kW), annual savings, 25-year savings, and CO2 reduction
-    const estimatedKw = ((monthlyBill / 32) * (1 / sunFactor)).toFixed(1);
-    const annualSavings = Math.round(monthlyBill * 12 * 0.86 * sunFactor);
-    const twentyFiveYear = Math.round(annualSavings * 25 * 1.15);
-    const co2Tons = (estimatedKw * 1.45).toFixed(1);
+    // PM Surya Ghar Muft Bijli Yojana subsidy up to ₹85,000 for systems up to 3 kW
+    let subsidy = 0;
+    if (isOnGrid) {
+      if (kw <= 1) {
+        subsidy = 33000;
+      } else if (kw <= 2) {
+        subsidy = 66000;
+      } else {
+        subsidy = 85000;
+      }
+    }
 
-    systemSizeEl.textContent = `${estimatedKw} kW`;
-    annualSavingsEl.textContent = `$${annualSavings.toLocaleString()}`;
-    twentyFiveYearEl.textContent = `$${twentyFiveYear.toLocaleString()}`;
-    co2OffsetEl.textContent = `${co2Tons} tons/yr`;
+    // Avg ~120 units (kWh) per kW per month in Manipur, ~₹7.5/unit savings
+    const monthlyUnits = Math.round(kw * 120);
+    const annualSavings = Math.round(monthlyUnits * 12 * 7.5);
+    const twentyFiveYear = Math.round(annualSavings * 25);
+
+    subsidyAmountEl.textContent = isOnGrid
+      ? `₹${subsidy.toLocaleString("en-IN")}`
+      : "₹0 (Hybrid/Off-Grid)";
+    monthlyGenerationEl.textContent = `${monthlyUnits.toLocaleString("en-IN")} Units`;
+    annualSavingsEl.textContent = `₹${annualSavings.toLocaleString("en-IN")}`;
+    twentyFiveYearEl.textContent = `₹${twentyFiveYear.toLocaleString("en-IN")}`;
   }
 
-  if (billInput && sunSelect) {
-    billInput.addEventListener("input", updateCalculator);
-    sunSelect.addEventListener("change", updateCalculator);
+  if (capacityInput && systemTypeSelect) {
+    capacityInput.addEventListener("input", updateCalculator);
+    systemTypeSelect.addEventListener("change", updateCalculator);
     updateCalculator();
   }
 
-  // Quote Form Handler
+  // Completed Installations Slideshow
+  const slides = document.querySelectorAll(".slide");
+  const thumbs = document.querySelectorAll(".thumb-btn");
+  const prevBtn = document.getElementById("slidePrev");
+  const nextBtn = document.getElementById("slideNext");
+  let currentSlide = 0;
+
+  function showSlide(index) {
+    if (!slides.length) return;
+    currentSlide = (index + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle("active", i === currentSlide));
+    thumbs.forEach((t, i) => t.classList.toggle("active", i === currentSlide));
+  }
+
+  if (prevBtn) prevBtn.addEventListener("click", () => showSlide(currentSlide - 1));
+  if (nextBtn) nextBtn.addEventListener("click", () => showSlide(currentSlide + 1));
+
+  thumbs.forEach((thumb, idx) => {
+    thumb.addEventListener("click", () => showSlide(idx));
+  });
+
+  // Free Site Survey & Quote Form Handler
   const quoteForm = document.getElementById("quoteForm");
   const formStatus = document.getElementById("formStatus");
 
@@ -53,9 +87,10 @@ document.addEventListener("DOMContentLoaded", () => {
     quoteForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const name = document.getElementById("fullName").value.trim();
-      const zip = document.getElementById("zipCode").value.trim();
+      const phone = document.getElementById("phoneNum").value.trim();
+      const kw = document.getElementById("desiredKw").value;
 
-      formStatus.textContent = `Thanks, ${name}! Your custom solar roof assessment for ZIP ${zip} is ready—our engineer will reach out shortly.`;
+      formStatus.textContent = `Thank you, ${name}! Our Imphal engineering team has logged your ${kw} rooftop solar inquiry and will call ${phone} shortly.`;
       quoteForm.reset();
     });
   }
